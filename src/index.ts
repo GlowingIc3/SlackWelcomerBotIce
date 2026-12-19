@@ -24,6 +24,31 @@ const app = new App({
             await say(`Ooooohhh, you found my secret i see, hmm im guessing youre a hacker!!!!!`);
         }
     })
+    app.message("just testing it out", async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === "bot_message" ||
+            message.subtype === "file_share" ||
+            message.subtype === "thread_broadcast"
+         ) {
+            await say(`yadayadaya, whatever floats your boat i guess`);
+        }
+    })
+    app.command("/cold-numbers", async ({ command, ack, say }) => {
+        await ack();
+
+        const roll = Math.floor(Math.random() * 10) + 1;
+
+        if (roll <= 5) {
+            await say(`YOU GET A VERY COLD NUMBER : ${roll}`);
+        }
+        if (roll > 5 && roll <= 7) {
+            await say(`YOU GET A WARM NUMBER : ${roll}`);
+        }
+        if (roll > 7) {
+            await say(`@${command.user_id} GET A VERY HOT NUMBER : ${roll}`);
+        } 
+ })
 
     await app.start(process.env.PORT || 3000);
 
